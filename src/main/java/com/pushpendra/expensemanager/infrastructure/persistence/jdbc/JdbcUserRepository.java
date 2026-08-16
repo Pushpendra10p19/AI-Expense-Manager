@@ -1,0 +1,3 @@
+package com.pushpendra.expensemanager.infrastructure.persistence.jdbc;
+import com.pushpendra.expensemanager.domain.model.User; import com.pushpendra.expensemanager.domain.repository.UserRepository; import com.pushpendra.expensemanager.domain.valueobject.EmailAddress; import java.util.Optional;
+public final class JdbcUserRepository implements UserRepository { private final UserDao dao; public JdbcUserRepository(UserDao dao){this.dao=dao;} public User save(User v){return dao.insert(v);} public User update(User v){return dao.update(v);} public Optional<User> findById(long id){return dao.findById(id);} public Optional<User> findByEmail(EmailAddress email){return dao.findByEmail(email.value());} }

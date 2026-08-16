@@ -1,0 +1,26 @@
+# Build output
+target/
+.m2-repository/
+
+# Local environment and secrets
+.env
+*.env.local
+
+# IDE configuration
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Java crash reports
+hs_err_pid*
