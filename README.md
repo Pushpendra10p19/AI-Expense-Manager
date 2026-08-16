@@ -1,64 +1,112 @@
 # AI Expense Manager
 
-A production-oriented portfolio application for personal expense management, built with Java 21, Maven, JDBC, MySQL, and the Gemini API.
+An AI-powered personal expense management application built with Java 21, Maven, JDBC, MySQL, Flyway, and the Gemini API.
 
-## Current milestone
+The application provides a console-based interface for managing income, expenses, budgets, financial reports, analytics, transaction search, exports, and AI-powered spending insights.
 
-Milestone 1 establishes the project foundation only: Maven configuration, Java 21, database migration scaffolding, application configuration, logging, and documentation. No business logic has been implemented.
+## Features
 
-## Technology stack
+### Authentication & User Management
+- User registration and login
+- Secure password hashing using PBKDF2
+- Profile viewing and updating
+- Currency and timezone configuration
+- Password change
+- Logout
+
+### Income & Expense Management
+- Record income transactions
+- Record expense transactions
+- Categorize transactions
+- View transaction history
+- Track total income and expenses
+- Calculate current balance
+
+### Budget Management
+- Create budgets
+- Manage budget categories
+- Track spending against budgets
+- View budget status
+
+### Reports
+- Monthly reports
+- Yearly reports
+- Category-wise expense reports
+- Income vs. expense reports
+- Savings rate calculation
+
+### Search & Filtering
+Transactions can be filtered using:
+- Date range
+- Category
+- Minimum amount
+- Maximum amount
+- Keyword
+- Transaction type
+
+Sorting is supported by:
+- Date
+- Amount
+- Category
+
+Both ascending and descending ordering are supported.
+
+### Analytics
+- Total expense
+- Average daily expense
+- Top spending categories
+- Monthly spending trends
+
+### Export
+Financial data can be exported as:
+- Transactions CSV
+- Transactions PDF
+- Monthly report CSV
+- Monthly report PDF
+
+### AI Spending Insights
+
+The application integrates the Gemini API to generate spending insights based on recent transaction data.
+
+The AI assistant provides:
+- Spending summary
+- Biggest spending areas
+- Practical spending suggestions
+- Budget warnings
+
+The Gemini API key is supplied through an environment variable and is not stored in source control.
+
+## Technology Stack
 
 - Java 21
 - Maven
-- JDBC with HikariCP connection pooling
-- MySQL
-- Flyway database migrations
-- SLF4J and Logback
-- Gemini API integration (planned)
-- JUnit 5 and AssertJ
+- JDBC
+- MySQL 8
+- HikariCP
+- Flyway
+- Gemini API
+- SLF4J
+- Logback
+- PDFBox
+- JUnit 5
+- AssertJ
 
 ## Architecture
 
-The application will be a modular monolith using clean layers:
+The project follows a modular monolith architecture with clear separation between presentation, application, domain, and infrastructure layers.
 
 ```text
-presentation → application → domain ← infrastructure
-```
-
-The domain defines repository contracts. JDBC/MySQL and Gemini implementations remain in infrastructure so business rules do not depend on external systems.
-
-## Planned milestones
-
-1. Foundation and project configuration — complete
-2. Core domain and database persistence
-3. User, account, category, and transaction workflows
-4. Reporting and budget management
-5. Gemini-assisted transaction drafts and insights
-6. Phase 2: recurring transactions and receipt management
-
-## Local setup
-
-1. Copy `.env.example` to `.env` and replace placeholder values.
-2. Create a MySQL database and application user matching your local configuration.
-3. Run `mvn clean verify`.
-
-Environment variables are intentionally not committed. The runtime configuration is in `src/main/resources/application.properties` and will read sensitive values from the environment when persistence is implemented.
-
-## Database migrations
-
-Flyway SQL migrations belong in `src/main/resources/db/migration`. Migration filenames follow this pattern:
-
-```text
-V001__initial_schema.sql
-V002__seed_system_categories.sql
-```
-
-## Phase 2 scope
-
-- Receipt management
-- Recurring transactions
-
-
-## Gemini AI
-
-The console includes an AI Assistant for spending insights. Configure `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in the environment. The default model is `gemini-2.5-flash`. API keys are never stored in source control.
+presentation
+     |
+     v
+application
+     |
+     v
+domain
+     |
+     v
+infrastructure
+     |
+     +---- MySQL
+     |
+     +---- Gemini API
